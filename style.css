@@ -1,0 +1,458 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior:smooth;
+}
+
+/* Container positioning */
+.top-buttons {
+  position: absolute;
+  top: 15px; /* margin top */
+  left: 25px; /* margin left */
+  display: flex;
+  gap: 16px; /* spacing between the buttons */
+}
+
+.top-right{
+  position: absolute;
+  top: 15px; /* margin top */
+  right: 25px; /* margin right */
+  display: flex;
+  cursor: pointer;
+  border: none;
+  font-size: 28px;
+  background: white; /* orange color */
+}
+
+/* Button styling */
+.orange-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* space between icon and text */
+  background: #f29d13; /* orange color */
+  color: white;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: "Manrope", sans-serif;
+}
+
+/* Optional hover */
+.orange-btn:hover {
+  background: #e56d00;
+}
+.top-right:hover {
+font-size: 30px;
+}
+
+/* Icon color */
+.orange-btn i {
+  color: white;
+  font-size: 12px;
+}
+
+.logo{
+  position: absolute;
+  height: 98px;
+  width: auto;
+  top: 0;
+  left: 46%;
+  cursor: pointer;
+}
+
+.banner{
+  height: 550px;
+  width: 100%;
+  margin-top: 62px;
+  left: 0;
+  margin-bottom: -5px;
+
+}
+.right-arrow,.left-arrow{
+  position: absolute;
+  height: 40px;
+  right: 15px;
+  top: 55%;
+  cursor: pointer;
+
+}
+.left-arrow{
+  left: 15px;
+}
+.circle{
+  position: absolute;
+  top: 94%;
+  left: 50%;
+}
+
+.circle1,.circle2{
+  border: none;
+  background-color: white;
+  border-radius: 50%;
+  height: 8px;
+  width: 8px;
+  display: inline-block;
+}
+.circle2{
+  opacity: .5;
+}
+
+
+.food-navbar {
+  position: sticky;
+  margin-top: 0;
+  top: 0px;            /* BELOW your banner (your banner starts at 62px height) */
+  width: 100%;
+  background: #f29d13;  /* Orange background */
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  gap: 30px;            /* Space between menu items */
+  z-index: 10;
+}
+
+.food-navbar a {
+  color: black;
+  font-size: 16px;
+  text-decoration: none;
+  font-family: "Manrope", sans-serif;
+  font-weight: 600;
+  transition: 0.25s ease-in-out;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.food-navbar a:hover {
+  background: black;
+  color: #f29d13;       /* Orange text on hover */
+  font-size: 18px;      /* Increase size on hover */
+}
+
+
+.search-container {
+  position: relative;
+  width: 1000px;           /* optional max-width */
+  margin: 30px auto;          /* center horizontally with some top/bottom margin */
+}
+
+.search-input {
+  width: 100%;
+  padding: 14px 60px 14px 20px; /* padding-right for arrow space */
+  border: 2px solid #f29d13;     /* orange border */
+  border-radius: 50px;           /* fully rounded */
+  font-size: 16px;
+  color: #f29d13;
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #f29d13;
+}
+
+.search-btn {
+  position: absolute;
+  right: 5px;                    /* inside the input */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;             /* round button */
+  border: 2px solid #f29d13;     /* orange border */
+  background-color: #f29d13;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.search-btn i {
+  color: white;
+  font-size: 16px;
+}
+
+.firsttext{
+  margin-left: 175px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.secondtext{
+  margin-left: 175px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15px;
+}
+
+.thirdtext{
+  margin-left: 270px;
+  width: 800px;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15px;
+  margin-top: 100px;
+  margin-bottom: 80px;
+  color: rgba(0, 0, 0, 0.767);
+}
+
+.cards-container {
+  width: 75%;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Card Base */
+.food-card {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Card Image */
+.food-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Title (Top-Left) */
+.card-title {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  margin: 0;
+  padding: 6px 10px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  font-family: "Manrope", sans-serif;
+}
+
+/* Price (Bottom-Right) */
+.card-price {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 10px;
+  background: white;
+  color: black;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 6px;
+  font-family: "Manrope", sans-serif;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .cards-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.nihari-container{
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+
+}
+
+.nihari{
+  height: 175px;
+  width: 1025px;
+  border-radius: 15px;
+}
+
+.haleem-container{
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+.haleem{
+  height: 175px;
+  width: 1025px;
+  border-radius: 15px;
+}
+
+.biryanipulao-container{
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+
+}
+.biryanipulao{
+  height: 175px;
+  width: 1025px;
+  border-radius: 15px;
+}
+
+.tandoor-container{
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+.tandoor{
+  height: 175px;
+  width: 1025px;
+  border-radius: 15px;
+}
+
+.softdrink-container{
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+.softdrink{
+  height: 175px;
+  width: 1025px;
+  border-radius: 15px;
+}
+
+.tinpack-container{
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+.tinpack{
+  height: 175px;
+  width: 1025px;
+  border-radius: 15px;
+}
+
+.cards-two {
+  width: 75%;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 45px;
+}
+
+.menu-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.menu-card :hover{
+  cursor: pointer;
+}
+
+/* Image */
+.menu-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* White content box */
+.menu-info {
+  padding: 16px;
+  text-align: center;
+  font-family: "Manrope", sans-serif;
+}
+
+.menu-info h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.price {
+  margin: 5px 0;
+  margin-top: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f29d13;
+}
+
+/* Add Button */
+.add-btn {
+  margin-top: 8px;
+  width: 50%;
+  background: #f29d13;
+  border: none;
+  color: white;
+  padding: 10px 0;
+  font-size: 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.add-btn:hover {
+  background: black;
+  color: #f29d13;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cards-two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .cards-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.footer{
+  background-color: rgba(0, 0, 0, 0.897);
+  height: 250px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.footertext{
+ font-size: 18px;
+  color: rgba(255, 255, 255, 0.842);
+  font-weight: bold;
+}
+p a{
+  text-decoration: underline white solid;
+  font-size: 18px;
+  color: white;
+}
+
+.scroll-to-top,.searchbar{
+  position: fixed;
+  bottom: 25px;
+  right: 10px;
+  border: none;
+  border-radius: 50%;
+  background-color: #f29d13;
+  box-shadow: 0px 0px 10px 1px black;
+  height: 40px;
+  width: 40px;
+  cursor: pointer;
+}
+.searchbar{
+  left: 10px;
+  border-radius: 6px;
+}
+.scroll-to-top i,.searchbar i {
+  font-size: 17px;
+}
